@@ -217,7 +217,7 @@ function resetForm() {
 }
   
 // Automatically update the README as users type
-["project", "description", "author", "technology"].forEach(id => {
+["project", "description", "author", "technology", "license"].forEach(id => {
   document.getElementById(id).addEventListener("input", () => {
     const project = document.getElementById("project").value.trim();
     const description = document.getElementById("description").value.trim();
