@@ -205,6 +205,19 @@ function resetForm() {
   document.getElementById("status").textContent = "";
   generated = "";
 }
+  
+// Automatically update the README as users type
+["project", "description", "author", "technology"].forEach(id => {
+  document.getElementById(id).addEventListener("input", () => {
+    const project = document.getElementById("project").value.trim();
+    const description = document.getElementById("description").value.trim();
+
+    if (project && description) {
+      generate();
+    }
+  });
+});
+
 </script>
 
 </body>
