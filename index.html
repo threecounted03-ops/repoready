@@ -96,6 +96,11 @@ footer {
     <label for="technology">Technology used</label>
     <input id="technology" placeholder="HTML, CSS, JavaScript">
     
+<label for="repoUrl">GitHub Repository URL</label>
+<input id="repoUrl" type="url"
+placeholder="https://github.com/username/project">
+
+    
 <label for="license">Choose a License</label>
 <select id="license">
   <option value="MIT">MIT License</option>
@@ -133,6 +138,7 @@ function generate() {
   const author = document.getElementById("author").value.trim();
   const tech = document.getElementById("technology").value.trim();
   const license = document.getElementById("license").value;
+  const repoUrl = document.getElementById("repoUrl").value.trim();
 
   if (!project || !description) {
     document.getElementById("status").textContent =
@@ -162,6 +168,9 @@ Please open an issue or submit a pull request.
 
 ## Author
 ${author || "Project Maintainer"}
+
+## Repository
+${repoUrl ? `[View on GitHub](${repoUrl})` : "Not provided"}
 
 ## License
 ${license === "None" ? "No license specified." : "This project is licensed under the " + license + " License."}
