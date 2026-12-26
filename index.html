@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RepoReady - GitHub README Generator</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0d1117;
+  color: #e6edf3;
+}
+header {
+  padding: 25px 8%;
+  border-bottom: 1px solid #30363d;
+}
+header h2 { margin: 0; color: #58a6ff; }
+main { max-width: 950px; margin: 45px auto; padding: 20px; }
+.hero { text-align: center; margin-bottom: 35px; }
+.hero h1 { font-size: 38px; margin-bottom: 10px; }
+.hero p { color: #9da7b3; line-height: 1.6; }
+.panel {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 22px;
+}
+label { display: block; margin: 15px 0 8px; font-weight: bold; }
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 7px;
+  border: 1px solid #484f58;
+  background: #0d1117;
+  color: white;
+  font: inherit;
+}
+textarea { min-height: 90px; resize: vertical; }
+button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 7px;
+  background: #238636;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 12px 8px 0 0;
+}
+button:hover { background: #2ea043; }
+.secondary { background: #30363d; }
+#output {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  color: #c9d1d9;
+  max-height: 450px;
+  overflow-y: auto;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8b949e;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h2>🚀 RepoReady</h2>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Build a better GitHub README</h1>
+    <p>Create professional project documentation in seconds.
+       Free, simple and open source.</p>
+  </section>
+
+  <section class="panel">
+    <h2>README Generator</h2>
+
+    <label for="project">Project name</label>
+    <input id="project" placeholder="My Awesome Project">
+
+    <label for="description">Project description</label>
+    <textarea id="description"
+      placeholder="What does your project do?"></textarea>
+
+    <label for="author">Your name</label>
+    <input id="author" placeholder="Your name">
+
+    <label for="technology">Technology used</label>
+    <input id="technology" placeholder="HTML, CSS, JavaScript">
+
+    <button onclick="generate()">Generate README</button>
+    <button class="secondary" onclick="resetForm()">Clear</button>
+  </section>
+
+  <section class="panel">
+    <h2>Your README Preview</h2>
+    <pre id="output">Your generated README will appear here.</pre>
+    <button onclick="copyReadme()">Copy README</button>
+    <button class="secondary" onclick="downloadReadme()">
+      Download README.md
+    </button>
+    <p id="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer>
+  RepoReady · Free and open source · Made for developers
+</footer>
+
+<script>
+let generated = "";
+
+function generate() {
+  const project = document.getElementById("project").value.trim();
+  const description = document.getElementById("description").value.trim();
+  const author = document.getElementById("author").value.trim();
+  const tech = document.getElementById("technology").value.trim();
+
+  if (!project || !description) {
+    document.getElementById("status").textContent =
+      "Please enter a project name and description.";
+    return;
+  }
+
+  generated = `# ${project}
+
+## About
+${description}
+
+## Technologies Used
+${tech || "Add your technologies here."}
+
+## Installation
+1. Clone this repository.
+2. Open the project folder.
+3. Follow the project instructions.
+
+## Usage
+Describe how people can use this project.
+
+## Contributing
+Contributions are welcome!
+Please open an issue or submit a pull request.
+
+## Author
+${author || "Project Maintainer"}
+
+## License
+This project is licensed under the MIT License.
+`;
+
+  document.getElementById("output").textContent = generated;
+  document.getElementById("status").textContent =
+    "README generated successfully!";
+}
+
+async function copyReadme() {
+  if (!generated) {
+    document.getElementById("status").textContent =
+      "Generate a README first.";
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(generated);
+    document.getElementById("status").textContent =
+      "README copied successfully!";
+  } catch (error) {
+    document.getElementById("status").textContent =
+      "Copy unavailable. Please download the file instead.";
+  }
+}
+
+function downloadReadme() {
+  if (!generated) {
+    document.getElementById("status").textContent =
+      "Generate a README first.";
+    return;
+  }
+
+  const blob = new Blob([generated], {type: "text/markdown"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "README.md";
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+function resetForm() {
+  document.getElementById("project").value = "";
+  document.getElementById("description").value = "";
+  document.getElementById("author").value = "";
+  document.getElementById("technology").value = "";
+  document.getElementById("output").textContent =
+    "Your generated README will appear here.";
+  document.getElementById("status").textContent = "";
+  generated = "";
+}
+</script>
+
+</body>
+</html>
