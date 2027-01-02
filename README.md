@@ -18,7 +18,7 @@ RepoReady is a free and open-source web application that helps developers create
 - JavaScript
 
 ## Live Website
-https://threecounted03-ops.github.io/repoready/
+https://repoready-tech.github.io/repoready/
 
 ## Installation
 1. Clone this repository.
