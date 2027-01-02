@@ -5,124 +5,201 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RepoReady - GitHub README Generator</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #0d1117;
   color: #e6edf3;
+  line-height: 1.6;
 }
+
 header {
-  padding: 25px 8%;
-  border-bottom: 1px solid #30363d;
+  text-align: center;
+  padding: 55px 20px 30px;
 }
-header h2 { margin: 0; color: #58a6ff; }
-main { max-width: 950px; margin: 45px auto; padding: 20px; }
-.hero { text-align: center; margin-bottom: 35px; }
-.hero h1 { font-size: 38px; margin-bottom: 10px; }
-.hero p { color: #9da7b3; line-height: 1.6; }
+
+header h1 {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+header p {
+  color: #9da7b3;
+}
+
+main {
+  max-width: 950px;
+  margin: auto;
+  padding: 15px 20px 50px;
+}
+
 .panel {
   background: #161b22;
   border: 1px solid #30363d;
-  border-radius: 12px;
-  padding: 24px;
-  margin-bottom: 22px;
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 25px;
 }
-label { display: block; margin: 15px 0 8px; font-weight: bold; }
-input, textarea {
+
+h2 {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 15px 0 7px;
+}
+
+input, textarea, select {
   width: 100%;
-  padding: 12px;
-  border-radius: 7px;
-  border: 1px solid #484f58;
+  padding: 13px;
+  border: 1px solid #444c56;
+  border-radius: 8px;
   background: #0d1117;
   color: white;
-  font: inherit;
+  font-size: 16px;
 }
-textarea { min-height: 90px; resize: vertical; }
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid #388bfd;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
 button {
-  padding: 12px 18px;
+  padding: 12px 20px;
   border: 0;
-  border-radius: 7px;
+  border-radius: 8px;
   background: #238636;
   color: white;
   font-weight: bold;
   cursor: pointer;
-  margin: 12px 8px 0 0;
 }
-button:hover { background: #2ea043; }
-.secondary { background: #30363d; }
-#output {
+
+button:hover {
+  opacity: 0.85;
+}
+
+.secondary {
+  background: #30363d;
+}
+
+.blue {
+  background: #1f6feb;
+}
+
+.preview {
+  min-height: 180px;
+  max-height: 450px;
+  overflow: auto;
+  padding: 15px;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 8px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  line-height: 1.6;
-  color: #c9d1d9;
-  max-height: 450px;
-  overflow-y: auto;
+  font-family: monospace;
 }
+
+#status {
+  color: #3fb950;
+  margin-top: 12px;
+}
+
 footer {
   text-align: center;
   padding: 25px;
   color: #8b949e;
+  border-top: 1px solid #30363d;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 29px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  button {
+    flex: 1;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <h2>🚀 RepoReady</h2>
+  <h1>Build a better GitHub README</h1>
+  <p>Create professional project documentation in seconds. Free, simple and open source.</p>
 </header>
 
 <main>
-  <section class="hero">
-    <h1>Build a better GitHub README</h1>
-    <p>Create professional project documentation in seconds.
-       Free, simple and open source.</p>
-  </section>
 
-  <section class="panel">
-    <h2>README Generator</h2>
+<section class="panel">
+  <h2>README Generator</h2>
 
-    <label for="project">Project name</label>
-    <input id="project" placeholder="My Awesome Project">
+  <label for="project">Project name *</label>
+  <input id="project" placeholder="My Awesome Project">
 
-    <label for="description">Project description</label>
-    <textarea id="description"
-      placeholder="What does your project do?"></textarea>
+  <label for="description">Project description *</label>
+  <textarea id="description" placeholder="What does your project do?"></textarea>
 
-    <label for="author">Your name</label>
-    <input id="author" placeholder="Your name">
+  <label for="author">Your name</label>
+  <input id="author" placeholder="Your name">
 
-    <label for="technology">Technology used</label>
-    <input id="technology" placeholder="HTML, CSS, JavaScript">
-    
-<label for="repoUrl">GitHub Repository URL</label>
-<input id="repoUrl" type="url"
-placeholder="https://github.com/username/project">
+  <label for="technology">Technology used</label>
+  <input id="technology" placeholder="HTML, CSS, JavaScript">
 
-    
-<label for="license">Choose a License</label>
-<select id="license">
-  <option value="MIT">MIT License</option>
-  <option value="Apache-2.0">Apache 2.0</option>
-  <option value="GPL-3.0">GNU GPL 3.0</option>
-  <option value="None">No License</option>
-</select>
+  <label for="repoUrl">GitHub Repository URL</label>
+  <input id="repoUrl" type="url" placeholder="https://github.com/username/project">
 
+  <label for="license">Choose a License</label>
+  <select id="license">
+    <option value="MIT">MIT License</option>
+    <option value="Apache-2.0">Apache 2.0</option>
+    <option value="GPL-3.0">GNU GPL 3.0</option>
+    <option value="None">No License</option>
+  </select>
 
+  <div class="buttons">
     <button onclick="generate()">Generate README</button>
     <button class="secondary" onclick="resetForm()">Clear</button>
-  </section>
+  </div>
 
-  <section class="panel">
-    <h2>Your README Preview</h2>
-    <pre id="output">Your generated README will appear here.</pre>
-    <button onclick="copyReadme()">Copy README</button>
-    <button class="secondary" onclick="downloadReadme()">
-      Download README.md
-    </button>
-    <p id="status" aria-live="polite"></p>
-  </section>
+  <p id="status" role="status" aria-live="polite"></p>
+</section>
+
+<section class="panel">
+  <h2>Your README Preview</h2>
+
+  <pre class="preview" id="output">Your generated README will appear here.</pre>
+
+  <div class="buttons">
+    <button class="blue" onclick="copyReadme()">Copy README</button>
+    <button class="blue" onclick="downloadReadme()">Download README.md</button>
+  </div>
+</section>
+
 </main>
 
 <footer>
@@ -137,13 +214,26 @@ function generate() {
   const description = document.getElementById("description").value.trim();
   const author = document.getElementById("author").value.trim();
   const tech = document.getElementById("technology").value.trim();
-  const license = document.getElementById("license").value;
   const repoUrl = document.getElementById("repoUrl").value.trim();
+  const license = document.getElementById("license").value;
+
+  const status = document.getElementById("status");
 
   if (!project || !description) {
-    document.getElementById("status").textContent =
-      "Please enter a project name and description.";
+    status.textContent = "Please enter a project name and description.";
     return;
+  }
+
+  if (repoUrl) {
+    try {
+      const url = new URL(repoUrl);
+      if (!["https:", "http:"].includes(url.protocol)) {
+        throw new Error("Invalid URL");
+      }
+    } catch {
+      status.textContent = "Please enter a valid repository URL.";
+      return;
+    }
   }
 
   generated = `# ${project}
@@ -177,41 +267,41 @@ ${license === "None" ? "No license specified." : "This project is licensed under
 `;
 
   document.getElementById("output").textContent = generated;
-  document.getElementById("status").textContent =
-    "README generated successfully!";
+  status.textContent = "README generated successfully!";
 }
 
 async function copyReadme() {
   if (!generated) {
-    document.getElementById("status").textContent =
-      "Generate a README first.";
+    document.getElementById("status").textContent = "Generate a README first.";
     return;
   }
 
   try {
     await navigator.clipboard.writeText(generated);
+    document.getElementById("status").textContent = "README copied successfully!";
+  } catch {
     document.getElementById("status").textContent =
-      "README copied successfully!";
-  } catch (error) {
-    document.getElementById("status").textContent =
-      "Copy unavailable. Please download the file instead.";
+      "Copy unavailable. Please select and copy the preview manually.";
   }
 }
 
 function downloadReadme() {
   if (!generated) {
-    document.getElementById("status").textContent =
-      "Generate a README first.";
+    document.getElementById("status").textContent = "Generate a README first.";
     return;
   }
 
   const blob = new Blob([generated], {type: "text/markdown"});
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
+
   link.href = url;
   link.download = "README.md";
   link.click();
+
   URL.revokeObjectURL(url);
+
+  document.getElementById("status").textContent = "README download started!";
 }
 
 function resetForm() {
@@ -219,24 +309,13 @@ function resetForm() {
   document.getElementById("description").value = "";
   document.getElementById("author").value = "";
   document.getElementById("technology").value = "";
+  document.getElementById("repoUrl").value = "";
+  document.getElementById("license").value = "MIT";
   document.getElementById("output").textContent =
     "Your generated README will appear here.";
   document.getElementById("status").textContent = "";
   generated = "";
 }
-  
-// Automatically update the README as users type
-["project", "description", "author", "technology", "license"].forEach(id => {
-  document.getElementById(id).addEventListener("input", () => {
-    const project = document.getElementById("project").value.trim();
-    const description = document.getElementById("description").value.trim();
-
-    if (project && description) {
-      generate();
-    }
-  });
-});
-
 </script>
 
 </body>
